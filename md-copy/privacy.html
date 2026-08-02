@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Markdown for AI</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; padding: 2rem 1.25rem 6rem; max-width: 46rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+                 "Noto Sans JP", Meiryo, sans-serif;
+    line-height: 1.75; color: #1a1a1a; background: #fff;
+    overflow-wrap: break-word;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #16181c; }
+    .tldr { background: #1f2937 !important; border-color: #3b82f6 !important; }
+    table { border-color: #333 !important; }
+    th { background: #22252b !important; }
+    td, th { border-color: #333 !important; }
+    code { background: #22252b !important; }
+    hr { border-color: #333 !important; }
+    .muted { color: #9aa0a6 !important; }
+  }
+  h1 { font-size: 1.6rem; line-height: 1.35; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; }
+  h3 { font-size: 1.05rem; margin: 1.75rem 0 .5rem; }
+  .muted { color: #666; font-size: .9rem; }
+  .tldr {
+    margin: 1.5rem 0; padding: 1rem 1.25rem;
+    background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 4px;
+    font-size: 1.05rem; font-weight: 600;
+  }
+  .tldr p { margin: .35rem 0; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; min-width: 28rem; }
+  th, td { border: 1px solid #ddd; padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #f6f7f9; font-weight: 600; }
+  code {
+    background: #f2f3f5; padding: .12em .4em; border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+  }
+  pre { }
+  pre code { display: block; padding: .8rem; overflow-x: auto; line-height: 1.5; }
+  hr { border: 0; border-top: 1px solid #e5e5e5; margin: 3rem 0; }
+  a { color: #2563eb; }
+  ul { padding-left: 1.3rem; }
+  li { margin: .3rem 0; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy — Markdown for AI</h1>
+<p class="muted">
+  Chrome extension &ldquo;Markdown for AI: Copy Page as Markdown&rdquo; ·
+  Publisher: Tsugikido · Last updated: 2026-08-02
+</p>
+
+<div class="tldr">
+  <p>We collect nothing.</p>
+  <p>We send nothing.</p>
+  <p>We store nothing.</p>
+</div>
+
+<p>
+  Everything this extension does happens inside your own browser, on your own computer.
+  There is no server. There is no account. There is no analytics.
+</p>
+
+<h2>What we do not collect</h2>
+<p>This extension does <strong>not</strong> collect any of the following:</p>
+<ul>
+  <li>Personally identifiable information (name, email address, postal address, phone number)</li>
+  <li>Health information, financial information, or payment information</li>
+  <li>Authentication information (passwords, cookies, tokens)</li>
+  <li>Web browsing history</li>
+  <li>User activity, clicks, usage metrics, or analytics of any kind</li>
+  <li>Location data</li>
+  <li>The content of the pages you convert</li>
+</ul>
+
+<h2>What we do not transmit</h2>
+<p>
+  <strong>This extension contains no code that communicates with any external service.</strong>
+  We operate no server. We use no third-party service. There is no advertising.
+  Transferring your data to anyone else is not something we choose not to do &mdash;
+  it is structurally impossible, because there is nowhere for the data to go.
+</p>
+<p>You can verify this yourself. Running the following against the source returns <strong>zero matches</strong>:</p>
+<div class="scroll">
+<pre><code>grep -rnE 'fetch\(|XMLHttpRequest|WebSocket|sendBeacon|connectNative|import\(' \
+  manifest.json popup/ content/ vendor/*.js</code></pre>
+</div>
+<p class="muted">
+  These are the mechanisms a browser extension would use to send data out.
+  The bundled third-party libraries are included in this check.
+</p>
+
+<h2>What we do not store</h2>
+<ul>
+  <li>We do not use <code>chrome.storage</code> (neither <code>local</code> nor <code>sync</code>). We do not even request the <code>storage</code> permission.</li>
+  <li>We do not use cookies, <code>localStorage</code>, or <code>IndexedDB</code>.</li>
+  <li>No conversion history is kept. <strong>Everything is gone the moment you close the popup.</strong></li>
+</ul>
+
+<h2>Clipboard</h2>
+<p>
+  The converted Markdown is placed on <em>your</em> clipboard when <em>you</em> ask for it.
+  That happens entirely on your computer and is never sent anywhere.
+  <strong>We never read your clipboard</strong> &mdash; we only write to it.
+</p>
+
+<h2>Permissions we request</h2>
+<p>This extension requests exactly <strong>two</strong> permissions.</p>
+<div class="scroll">
+<table>
+  <tr><th>Permission</th><th>Why it is needed</th><th>Install warning</th></tr>
+  <tr>
+    <td><code>activeTab</code></td>
+    <td>Reads the content of the single tab you are looking at, <strong>only at the moment you click the toolbar icon or press the shortcut</strong>.</td>
+    <td><strong>None</strong></td>
+  </tr>
+  <tr>
+    <td><code>scripting</code></td>
+    <td>Runs the conversion inside that tab.</td>
+    <td><strong>None</strong></td>
+  </tr>
+</table>
+</div>
+<p><strong>This extension shows no permission warnings at install time.</strong></p>
+
+<h3>Permissions we deliberately do not request</h3>
+<div class="scroll">
+<table>
+  <tr><th>Not requested</th><th>What that means for you</th></tr>
+  <tr><td><code>host_permissions</code></td><td>We hold no standing access to any website.</td></tr>
+  <tr><td><code>content_scripts</code> (static)</td><td>No code of ours runs on any page unless you press the button.</td></tr>
+  <tr><td><code>tabs</code></td><td>We cannot read your browsing history or the URLs of your other tabs.</td></tr>
+  <tr><td><code>storage</code></td><td>We have no mechanism to store anything at all.</td></tr>
+  <tr><td><code>clipboardWrite</code></td><td>We hold no standing permission over your clipboard.</td></tr>
+  <tr><td><code>downloads</code></td><td>We cannot download files.</td></tr>
+</table>
+</div>
+
+<h3>What &ldquo;only at the moment you click&rdquo; means</h3>
+<ul>
+  <li><strong>When you are not clicking, we cannot read any page.</strong></li>
+  <li><strong>We cannot read your other tabs.</strong></li>
+  <li>There is no background code running. This extension has no service worker.</li>
+  <li>There is no crawling and no bulk conversion. This is not merely a policy choice &mdash;
+      it is impossible at the permission level, because we hold no access to any other URL.</li>
+</ul>
+
+<h2>Third-party libraries</h2>
+<p>
+  Three open-source libraries are <strong>bundled inside the extension package</strong>.
+  None of them is loaded from the internet at runtime, and none of them has networking capability.
+</p>
+<div class="scroll">
+<table>
+  <tr><th>Library</th><th>Purpose</th><th>License</th></tr>
+  <tr><td><a href="https://github.com/mozilla/readability">Readability</a> 0.6.0</td><td>Extracts the main article from a page</td><td>Apache-2.0</td></tr>
+  <tr><td><a href="https://github.com/mixmark-io/turndown">Turndown</a> 7.2.4</td><td>Converts HTML to Markdown</td><td>MIT</td></tr>
+  <tr><td><a href="https://github.com/mixmark-io/turndown-plugin-gfm">turndown-plugin-gfm</a> 1.0.1</td><td>Tables, strikethrough, task lists</td><td>MIT</td></tr>
+</table>
+</div>
+
+<h2>Chrome Web Store Limited Use</h2>
+<p>Because this extension obtains no user data at all, none of the following applies to it:</p>
+<ul>
+  <li>Transfer to third parties: <strong>does not occur</strong> (there is no recipient)</li>
+  <li>Human review of user data: <strong>does not occur</strong> (no data reaches us)</li>
+  <li>Use for advertising: <strong>does not occur</strong> (there is no advertising)</li>
+  <li>Sale of data: <strong>does not occur</strong></li>
+</ul>
+
+<h2>Changes to this policy</h2>
+<p>
+  If this policy changes &mdash; for example if a future paid version stores conversion history
+  on your own device &mdash; this page will be updated and the date above will change.
+</p>
+<p>
+  Of the three promises above, <strong>&ldquo;we send nothing&rdquo; will not change for this product.</strong>
+  If outbound communication ever becomes necessary, it will be designed as a different product.
+</p>
+
+<h2>Contact</h2>
+<p>
+  <!-- ★ ここにメールアドレスを入れてください（Chrome ウェブストアの trader 申告と同じもの） -->
+  Email: <a href="mailto:tsugikido@gmail.com">tsugikido@gmail.com</a>
+</p>
+
+<hr>
+
+<h1 lang="ja">プライバシーポリシー — Markdown for AI</h1>
+<p class="muted" lang="ja">
+  Chrome 拡張機能「Markdown for AI: ページを Markdown でコピー」／
+  提供者: Tsugikido（接木堂）／最終更新: 2026-08-02
+</p>
+
+<div class="tldr" lang="ja">
+  <p>収集しません。</p>
+  <p>送信しません。</p>
+  <p>保存しません。</p>
+</div>
+
+<p lang="ja">
+  この拡張機能の処理は、すべてあなたのパソコンのブラウザの中だけで行われます。
+  サーバーはありません。アカウントもありません。アクセス解析も入っていません。
+</p>
+
+<h2 lang="ja">集めないもの</h2>
+<ul lang="ja">
+  <li>個人を特定できる情報（氏名・メールアドレス・住所・電話番号）</li>
+  <li>健康情報、金融情報、決済情報</li>
+  <li>認証情報（パスワード、Cookie、トークン）</li>
+  <li>閲覧履歴</li>
+  <li>操作履歴、クリック、利用状況、分析データ</li>
+  <li>位置情報</li>
+  <li>あなたが変換したページの内容</li>
+</ul>
+
+<h2 lang="ja">送信しないこと</h2>
+<p lang="ja">
+  <strong>この拡張機能には、外部と通信するコードが1行も含まれていません。</strong>
+  サーバーを持たず、外部サービスも使わず、広告も入っていません。
+  第三者にデータを渡すことは<strong>仕組みとして起こり得ません</strong>。送信先が存在しないためです。
+</p>
+<p lang="ja">上の <code>grep</code> をソースコードに対して実行すると、該当は<strong>0件</strong>です。</p>
+
+<h2 lang="ja">保存しないこと</h2>
+<ul lang="ja">
+  <li><code>chrome.storage</code> を使っていません（<code>local</code> も <code>sync</code> も）。<code>storage</code> 権限そのものを要求していません。</li>
+  <li>Cookie、<code>localStorage</code>、<code>IndexedDB</code> も使っていません。</li>
+  <li>変換の履歴は残りません。<strong>ポップアップを閉じた時点で消えます。</strong></li>
+</ul>
+
+<h2 lang="ja">クリップボードについて</h2>
+<p lang="ja">
+  変換した Markdown は、あなたが操作したときにあなたのクリップボードに入ります。
+  これはパソコンの中の動作で、どこにも送られません。
+  <strong>クリップボードの読み取りは行いません。</strong>書き込むだけです。
+</p>
+
+<h2 lang="ja">要求している権限</h2>
+<p lang="ja">要求する権限は <strong>2つだけ</strong>です。</p>
+<div class="scroll">
+<table lang="ja">
+  <tr><th>権限</th><th>何のために使うか</th><th>インストール時の警告</th></tr>
+  <tr>
+    <td><code>activeTab</code></td>
+    <td><strong>あなたがアイコン（またはショートカット）を押した瞬間だけ</strong>、いま見ているタブ1枚の内容を読みます。</td>
+    <td><strong>出ません</strong></td>
+  </tr>
+  <tr>
+    <td><code>scripting</code></td>
+    <td>変換処理をそのタブの中で実行するために必要です。</td>
+    <td><strong>出ません</strong></td>
+  </tr>
+</table>
+</div>
+<p lang="ja"><strong>この拡張機能は、インストール時に権限の警告を1つも表示しません。</strong></p>
+
+<h3 lang="ja">あえて要求していない権限</h3>
+<div class="scroll">
+<table lang="ja">
+  <tr><th>要求していない権限</th><th>意味するところ</th></tr>
+  <tr><td><code>host_permissions</code></td><td>特定のサイトへの恒久的なアクセス権を持っていません。</td></tr>
+  <tr><td><code>content_scripts</code>（静的宣言）</td><td>あなたが押していないときにページの中で動くコードはありません。</td></tr>
+  <tr><td><code>tabs</code></td><td>閲覧履歴や他のタブのURLを読み取れません。</td></tr>
+  <tr><td><code>storage</code></td><td>保存する仕組みそのものを持っていません。</td></tr>
+  <tr><td><code>clipboardWrite</code></td><td>クリップボードへの恒久的な権限を持っていません。</td></tr>
+  <tr><td><code>downloads</code></td><td>ファイルのダウンロードを扱えません。</td></tr>
+</table>
+</div>
+
+<h3 lang="ja">「押した瞬間だけ」の意味</h3>
+<ul lang="ja">
+  <li><strong>押していないときは、どのページも読めません。</strong></li>
+  <li><strong>他のタブは読めません。</strong></li>
+  <li>バックグラウンドで動き続けるコードはありません（サービスワーカーを持っていません）。</li>
+  <li>自動巡回や一括取得の機能はありません。方針としてだけでなく、
+      <strong>権限の上で不可能</strong>です。他のURLに触れる権限を持っていないためです。</li>
+</ul>
+
+<h2 lang="ja">使っている第三者ライブラリ</h2>
+<p lang="ja">
+  3つのオープンソースライブラリを<strong>拡張機能に同梱</strong>しています。
+  実行時に外部から読み込むことはなく、3つとも通信機能を持ちません。
+  Readability 0.6.0（Apache-2.0）／Turndown 7.2.4（MIT）／turndown-plugin-gfm 1.0.1（MIT）。
+</p>
+
+<h2 lang="ja">Limited Use について</h2>
+<p lang="ja">
+  そもそもユーザーデータを取得しないため、第三者への移転・人による閲覧・広告目的の利用・データの売却の
+  いずれにも該当しません。
+</p>
+
+<h2 lang="ja">変更があった場合</h2>
+<p lang="ja">
+  この方針を変える場合は、このページを更新し、更新日を書き換えます。
+  ただし<strong>「送信しない」はこの製品では変更しません。</strong>
+  外部通信が必要になった時点で、それは別の製品として設計し直します。
+</p>
+
+<h2 lang="ja">連絡先</h2>
+<p lang="ja">
+  上記のメールアドレスまでご連絡ください。
+</p>
+
+</body>
+</html>
